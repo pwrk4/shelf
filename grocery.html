@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>البقالة الذكية – سمارت كنترول</title>
+<meta name="claude:search" content="نموذج تفاعلي عربي لبقالة تدير نفسها بالذكاء الاصطناعي. فيه لوحة تحكم للمالك مع رفوف ومخزون وموافقات، وروبوتات نظافة وطائرات توصيل، وتجربة عميل ومساعد ذكي بالأوامر النصية. يشبه لوحات تشغيل المتاجر الذكية.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ec;--pn:#fff;--ink:#1d2b2a;--mut:#667573;--ln:#dcd8cf;--ac:#c26a00;--ok:#1d8a5f;--bad:#c9402f;--ac2:#fff1dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1819;--pn:#162526;--ink:#e8efee;--mut:#8ea5a2;--ln:#26393a;--ac:#ffb347;--ok:#6fe0b0;--bad:#ff7d6b;--ac2:#2b2416}}
+:root[data-theme="dark"]{--bg:#0e1819;--pn:#162526;--ink:#e8efee;--mut:#8ea5a2;--ln:#26393a;--ac:#ffb347;--ok:#6fe0b0;--bad:#ff7d6b;--ac2:#2b2416}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:1000px;margin:0 auto;padding:14px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sub{color:var(--mut);font-size:.85rem}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:10px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.g{display:grid;gap:12px}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
+@media(min-width:760px){.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.2fr 1fr}}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.k b{display:block;font-size:1.6rem}.k span{color:var(--mut);font-size:.82rem}
+.hl b{color:var(--ok)}.hl.w2 b{color:var(--ac)}.hl.w3 b{color:var(--bad)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{font-size:.82rem;color:var(--mut);display:block}
+input,select{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.s{padding:4px 10px;font-size:.82rem}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.sh{border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;font-size:.85rem}
+.sh .e{font-size:1.6rem}.bar{height:6px;background:var(--ln);border-radius:4px;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .5s}
+.sh.lo .bar i{background:var(--bad)}.sh.lo{border-color:var(--bad)}
+.sh small{color:var(--mut)}
+.ap{border:1px solid var(--ac);background:var(--ac2);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.88rem}
+.ap div{display:flex;gap:6px;margin-top:6px}
+.em{color:var(--mut);font-size:.88rem}
+.log{max-height:230px;overflow:auto;font-size:.84rem}.log p{margin:0;padding:5px 0;border-bottom:1px solid var(--ln)}
+.log time{color:var(--mut);margin-inline-end:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:.88rem}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:20px;background:var(--ln)}.tag.b{background:var(--ac);color:#fff}
+.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.m{max-width:85%;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);font-size:.9rem;white-space:pre-line}
+.m.u{align-self:flex-start;background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{padding:6px 10px;border-radius:20px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+.hide{display:none}
+.mapw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.z{border:1px solid var(--ln);border-radius:8px;padding:6px 8px;font-size:.84rem}
+.vw{position:relative;border-radius:12px;overflow:hidden;background:#000;display:none;margin:10px 0}
+.vw video,.vw canvas{width:100%;display:block}.vw canvas{position:absolute;inset:0;height:100%}
+#gst{margin-top:8px;font-weight:700}.watch{color:var(--ok)}.wait{color:var(--ac)}.alert{color:var(--bad)}
+.ck{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.85rem}.ck input{width:auto}
+.f{width:100%}nav button{font-size:.85rem;padding:10px 4px}
+#cam.hide{display:block;position:absolute;left:-9999px;top:0;width:320px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><div><h1>🛒 البقالة الذكية</h1><div class="sub">نموذج تفاعلي · البيانات تجريبية</div></div>
+<div class="sub" id="clock"></div></div>
+<nav id="nav"><button class="on" data-t="own">لوحة المالك</button><button data-t="cus">تجربة العميل</button><button data-t="ast">المساعد الذكي</button><button data-t="cam">📷 الكاميرا</button></nav>
+
+<section id="own">
+<div class="g g4" style="margin-bottom:12px">
+<div class="c k hl" id="kh"><b>–</b><span>صحة المتجر</span></div>
+<div class="c k"><b id="ks">0</b><span>مبيعات اليوم (ر.س)</span></div>
+<div class="c k"><b id="kc">0</b><span>زبائن اليوم</span></div>
+<div class="c k"><b id="kq">0</b><span>في الطابور الآن</span></div>
+</div>
+<div class="c" style="margin-bottom:12px"><h2>صلاحيات الذكاء الاصطناعي</h2>
+<div class="ctl">
+<div><label for="lvl">مستوى الاستقلالية</label><select id="lvl"><option value="1">اقتراح فقط – كل شيء بموافقتي</option><option value="2" selected>شبه ذاتي – يطلب ضمن السقف، والخصم بموافقتي</option><option value="3">ذاتي كامل ضمن الحدود</option></select></div>
+<div><label for="cap">سقف الشراء الآلي (ر.س)</label><input id="cap" type="number" value="600" min="0" step="50" style="width:110px"></div>
+<div><label for="dmax">أقصى خصم %</label><input id="dmax" type="number" value="30" min="0" max="60" style="width:80px"></div>
+</div>
+<div class="sub" style="margin-top:8px">المصروف آليًا: <b id="sp">0</b> من <span id="cp">600</span> ر.س</div></div>
+<div class="g g2">
+<div class="g" style="align-content:start">
+<div class="c"><h2>الرفوف والمخزون</h2><div class="shelves" id="sh"></div></div>
+<div class="c"><h2>اختبر النظام</h2><div class="chips" style="margin:0">
+<button data-ev="out">أفرغ صنفًا</button><button data-ev="dirt">أوسخ ممرًا</button><button data-ev="heat">ارفع حرارة الثلاجة</button><button data-ev="rush">ازدحام عند الكاشير</button></div></div>
+</div>
+<div class="g" style="align-content:start">
+<div class="c"><h2>بانتظار موافقتك <span class="tag b" id="na">0</span></h2><div id="ap"></div></div>
+<div class="c"><h2>الأسطول والنظافة</h2><div id="fl"></div><div class="mapw" id="zn" style="margin-top:10px"></div></div>
+<div class="c"><h2>سجل الأحداث</h2><div class="log" id="lg"></div></div>
+</div></div>
+</section>
+
+<section id="cus" class="hide">
+<div class="g g2">
+<div class="c"><h2>تسوّق</h2>
+<div class="ctl" style="margin-bottom:8px"><div><label for="bud">ميزانيتي (ر.س)</label><input id="bud" type="number" value="40" style="width:100px"></div><button class="btn p" id="sug">اقترح سلة مناسبة</button></div>
+<div class="chips" id="cp2"></div><div class="em" id="cnote">اضغط على أي منتج لإضافته. الخصومات الذكية تظهر على المنتجات القريبة من الانتهاء.</div></div>
+<div class="c"><h2>سلتي</h2><div id="bk" class="em">السلة فارغة. أضف منتجًا للبدء.</div>
+<div class="row"><span>الإجمالي</span><b id="tt">0</b></div>
+<div class="row"><span>طريقة التسليم</span><b id="dm">–</b></div>
+<div style="margin-top:10px"><button class="btn p" id="ok">أكّد الطلب</button> <button class="btn" id="clr">فرّغ السلة</button></div>
+<div id="trk" class="em" style="margin-top:10px"></div></div>
+</div>
+</section>
+
+<section id="ast" class="hide">
+<div class="c"><h2>مساعد المالك</h2>
+<div class="chat" id="ch"></div>
+<div class="chips"><button>كم مبيعات اليوم؟</button><button>وش الأصناف الناقصة؟</button><button>اطلب حليب</button><button>نظافة شاملة</button><button>صحة المتجر</button><button>سقف 900</button></div>
+<div class="ctl"><input id="qi" placeholder="اكتب أمرًا بالعربية" style="flex:1;min-width:180px" aria-label="أمر للمساعد"><button class="btn p" id="qs">أرسل</button></div></div>
+</section>
+<section id="cam" class="hide">
+<div class="c"><h2>ربط تيليجرام</h2>
+<label for="gtok">توكن البوت (من BotFather)</label><input class="f" id="gtok" type="password" autocomplete="off" dir="ltr">
+<label for="gcid">رقم المحادثة (Chat ID)</label><input class="f" id="gcid" inputmode="numeric" dir="ltr">
+<label class="ck"><input type="checkbox" id="gfw" checked> أرسل أحداث المتجر (الموافقات، الطلبات، حرارة الثلاجة) إلى تيليجرام</label>
+<button class="btn" id="gtest">اختبر تيليجرام</button></div>
+<div class="c"><h2>كاميرا الرف</h2>
+<div class="ctl"><div><label for="gtarget">المنتج المراقَب</label><select id="gtarget"><option value="bottle">قارورة ماء (مربوطة بالمخزون)</option><option value="apple">تفاحة (مربوطة بالمخزون)</option><option value="cup">كوب</option><option value="banana">موزة</option></select></div>
+<div><label for="gshelf">اسم الرف</label><input id="gshelf" value="الرف A1" style="width:110px"></div>
+<div><label for="gmiss">ثواني الغياب</label><input id="gmiss" type="number" value="2" min="1" max="30" style="width:70px"></div></div>
+<div class="vw" id="gvw"><video id="gv" playsinline muted></video><canvas id="gcv"></canvas></div>
+<div style="margin-top:10px"><button class="btn p" id="ggo">ابدأ المراقبة</button></div>
+<div id="gst" class="wait">لم تبدأ المراقبة بعد.</div><div class="sub" id="gstock"></div>
+<div class="log" id="glog"></div></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=[{n:'حليب',e:'🥛',s:34,min:12,max:48,p:6,c:4,d:5,w:1},{n:'خبز',e:'🍞',s:20,min:10,max:40,p:3,c:2,d:1,w:.4},{n:'بيض',e:'🥚',s:26,min:10,max:40,p:18,c:13,d:9,w:.8},{n:'أرز',e:'🍚',s:40,min:8,max:36,p:35,c:28,d:300,w:5},{n:'طماطم',e:'🍅',s:30,min:12,max:50,p:5,c:3,d:2,w:1},{n:'لبن',e:'🥤',s:18,min:10,max:40,p:3,c:2,d:3,w:.5},{n:'جبن',e:'🧀',s:22,min:8,max:30,p:14,c:10,d:6,w:.4},{n:'عصير',e:'🧃',s:28,min:10,max:40,p:5,c:3,d:40,w:1},{n:'ماء',e:'💧',s:24,min:8,max:48,p:2,c:1,d:300,w:1},{n:'تفاح',e:'🍎',s:26,min:8,max:40,p:6,c:4,d:7,w:1}];
+const Z=[{n:'ممر الألبان',d:10},{n:'ممر المعلبات',d:5},{n:'منطقة الكاشير',d:15},{n:'المدخل',d:8}];
+const S={sales:0,cust:0,q:2,fr:4,spent:0,ap:[],log:[],pend:{},id:0,basket:{},cleaner:{b:'متاح',z:null},drone:{b:'متاح'},van:{b:'متاح'},stk:{b:'روبوت الرفوف',s:'متاح'}};
+const lvl=()=>+$('#lvl').value,cap=()=>+$('#cap').value||0,dmax=()=>+$('#dmax').value||0;
+const price=p=>p.disc?Math.round(p.p*(100-p.disc))/100:p.p;
+function log(t,n){const d=new Date();S.log.unshift(d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})+'|'+t);S.log=S.log.slice(0,40);if(n)tgNotify(t)}
+// يمرّر الإجراء: ينفّذ آليًا أو يرسله للموافقة حسب الصلاحيات
+function act(a){
+ const over=a.cost>cap()-S.spent;
+ const need=lvl()==1||(lvl()==2&&a.k=='disc')||over;
+ if(need){S.ap.push({...a,id:++S.id,note:over&&lvl()>1&&a.cost?'يتجاوز السقف المتبقي':''});log('اقتراح بانتظار الموافقة: '+a.t,1)}
+ else run(a,true);
+}
+function run(a,auto){
+ if(a.cost)S.spent+=a.cost;
+ a.go();log((auto?'نفّذ النظام تلقائيًا: ':'تم التنفيذ بموافقتك: ')+a.t,1);
+}
+function reorder(p){
+ if(S.pend[p.n])return;const q=p.max-p.s;if(q<=0)return;S.pend[p.n]=1;
+ act({k:'ord',t:`طلب ${q} من ${p.n}`,cost:q*p.c,go(){S.pend[p.n]=3;p.q=q},no(){delete S.pend[p.n]}});
+}
+function clean(z){
+ if(z.cl||z.wait)return;z.wait=1;
+ act({k:'cln',t:'إرسال منظف آلي إلى '+z.n,cost:0,go(){z.cl=3;S.cleaner={b:'ينظّف',z:z.n}},no(){z.wait=0}});
+}
+function disc(p){
+ if(p.disc||p.dw)return;p.dw=1;const d=Math.min(25,dmax());if(d<=0)return;
+ act({k:'disc',t:`خصم ${d}% على ${p.n} (ينتهي خلال ${p.d} يوم)`,cost:0,go(){p.disc=d/100;p.dw=0},no(){p.dw=0}});
+}
+function tick(){
+ S.q=Math.max(0,Math.min(9,S.q+Math.floor(Math.random()*3)-1));
+ const n=Math.random()<.6?Math.floor(Math.random()*3):0;S.cust+=n;
+ P.forEach(p=>{const u=Math.min(p.s,Math.random()<.5?Math.floor(Math.random()*3):0);p.s-=u;S.sales+=u*price(p);
+  if(S.pend[p.n]>0&&--S.pend[p.n]==0){p.s=Math.min(p.max,p.s+p.q);delete S.pend[p.n];log(`وصلت شحنة ${p.n} وتحدّث المخزون`);}
+  if(p.s<=p.min)reorder(p);else if(p.d<=2&&p.s>p.min+4)disc(p);});
+ Z.forEach(z=>{z.d=Math.min(100,z.d+Math.floor(Math.random()*5));if(z.cl){z.d=Math.max(0,z.d-30);if(--z.cl==0){z.wait=0;S.cleaner={b:'متاح',z:null};log('انتهى التنظيف في '+z.n)}}else if(z.d>60)clean(z)});
+ S.fr+=(Math.random()-.5)*.4+(S.fr>4?-.12:0);if(S.fr>7&&!S.fa){S.fa=1;log('تنبيه: حرارة الثلاجة '+S.fr.toFixed(1)+'° خارج المدى الآمن',1);}
+ if(S.fr<=6)S.fa=0;
+ render();
+}
+function health(){let h=100;h-=P.filter(p=>p.s<=p.min).length*8;h-=Z.reduce((a,z)=>a+z.d,0)/Z.length*.3;if(S.fr>6)h-=20;h-=S.q*2;return Math.max(0,Math.round(h))}
+function render(){
+ const h=health();$('#kh').className='c k hl '+(h<50?'w3':h<75?'w2':'');$('#kh b').textContent=h+'٪'.replace('٪','%');
+ $('#ks').textContent=Math.round(S.sales);$('#kc').textContent=S.cust;$('#kq').textContent=S.q;
+ $('#sp').textContent=S.spent;$('#cp').textContent=cap();
+ $('#sh').innerHTML=P.map(p=>`<div class="sh ${p.s<=p.min?'lo':''}"><div class="e">${p.e}</div><b>${p.n}</b><div class="bar"><i style="width:${p.s/p.max*100}%"></i></div><small>${p.s} / ${p.max}${S.pend[p.n]?' · طلب جاري':''}</small>${p.disc?`<div class="tag b">خصم ${p.disc*100}%</div>`:''}</div>`).join('');
+ $('#na').textContent=S.ap.length;
+ $('#ap').innerHTML=S.ap.length?S.ap.map(a=>`<div class="ap">${a.t}${a.cost?` · ${a.cost} ر.س`:''}${a.note?`<br><small>${a.note}</small>`:''}<div><button class="btn p s" data-y="${a.id}">وافق</button><button class="btn s" data-n="${a.id}">ارفض</button></div></div>`).join(''):'<div class="em">لا توجد قرارات معلّقة. النظام يعمل ضمن صلاحياتك.</div>';
+ $('#fl').innerHTML=`<div class="row"><span>🧹 منظف آلي</span><span class="tag ${S.cleaner.z?'b':''}">${S.cleaner.b}${S.cleaner.z?' · '+S.cleaner.z:''}</span></div><div class="row"><span>🤖 ${S.stk.b}</span><span class="tag">${S.stk.s}</span></div><div class="row"><span>🚁 طائرة توصيل</span><span class="tag ${S.drone.b!='متاح'?'b':''}">${S.drone.b}</span></div><div class="row"><span>📦 شحنة آلية</span><span class="tag ${S.van.b!='متاح'?'b':''}">${S.van.b}</span></div><div class="row"><span>🌡️ حرارة الثلاجة</span><b style="color:var(${S.fr>6?'--bad':'--ok'})">${S.fr.toFixed(1)}°</b></div>`;
+ $('#zn').innerHTML=Z.map(z=>`<div class="z">${z.n}<div class="bar"><i style="width:${z.d}%;background:${z.d>60?'var(--bad)':'var(--ok)'}"></i></div></div>`).join('');
+ $('#lg').innerHTML=S.log.map(l=>{const[t,x]=l.split('|');return`<p><time>${t}</time>${x}</p>`}).join('')||'<p class="em">لا أحداث بعد.</p>';
+ $('#clock').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA');
+ drawCus();
+}
+document.addEventListener('click',e=>{
+ const y=e.target.dataset.y,n=e.target.dataset.n;
+ if(y||n){const i=S.ap.findIndex(a=>a.id==(y||n));if(i<0)return;const a=S.ap.splice(i,1)[0];
+  if(y){if(a.cost&&a.cost>cap()-S.spent){log('رُفض التنفيذ: السقف لا يكفي، ارفع السقف أولًا');a.no&&a.no();}else run(a,false)}else{a.no&&a.no();log('رفضت: '+a.t)}render()}
+ const ev=e.target.dataset.ev;
+ if(ev){if(ev=='out'){const p=P[Math.floor(Math.random()*P.length)];p.s=Math.min(p.s,p.min);log('الحساسات: '+p.n+' وصل للحد الأدنى')}
+  if(ev=='dirt'){const z=Z[Math.floor(Math.random()*Z.length)];z.d=75;log('الكاميرا رصدت اتساخًا في '+z.n)}
+  if(ev=='heat'){S.fr=7.4;}if(ev=='rush'){S.q=9;log('ازدحام: الكاشير الذكي يفتح مسارًا إضافيًا');}
+  tick()}
+});
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('nav button').forEach(b=>b.classList.toggle('on',b==e.target));['own','cus','ast','cam'].forEach(i=>$('#'+i).classList.toggle('hide',i!=t))};
+['lvl','cap','dmax'].forEach(i=>$('#'+i).onchange=render);
+// العميل
+function drawCus(){
+ $('#cp2').innerHTML=P.map(p=>`<button data-a="${p.n}">${p.e} ${p.n} · ${price(p)} ر.س${p.disc?' 🏷️':''}</button>`).join('');
+ const it=Object.entries(S.basket);
+ $('#bk').innerHTML=it.length?it.map(([n,q])=>`<div class="row"><span>${n} × ${q}</span><span>${(price(P.find(p=>p.n==n))*q).toFixed(1)}</span></div>`).join(''):'السلة فارغة. أضف منتجًا للبدء.';
+ const t=it.reduce((a,[n,q])=>a+price(P.find(p=>p.n==n))*q,0),w=it.reduce((a,[n,q])=>a+P.find(p=>p.n==n).w*q,0);
+ $('#tt').textContent=t.toFixed(1)+' ر.س';
+ $('#dm').textContent=!it.length?'–':w<=2.5?'طائرة · نحو 8 دقائق':'شحنة آلية · نحو 25 دقيقة';
+}
+$('#cus').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){const p=P.find(x=>x.n==a);if((S.basket[a]||0)>=p.s){$('#cnote').textContent='الكمية المتاحة من '+a+' انتهت.';return}S.basket[a]=(S.basket[a]||0)+1;drawCus()}});
+$('#clr').onclick=()=>{S.basket={};drawCus()};
+$('#sug').onclick=()=>{let b=+$('#bud').value||0;S.basket={};[...P].sort((x,y)=>price(x)-price(y)).forEach(p=>{if(price(p)<=b){S.basket[p.n]=1;b-=price(p)}});$('#cnote').textContent='اخترت لك سلة متنوعة ضمن ميزانيتك، مع الأقل سعرًا أولًا.';drawCus()};
+$('#ok').onclick=()=>{const it=Object.entries(S.basket);if(!it.length){$('#trk').textContent='أضف منتجًا قبل التأكيد.';return}
+ const w=it.reduce((a,[n,q])=>a+P.find(p=>p.n==n).w*q,0),dr=w<=2.5,tot=it.reduce((a,[n,q])=>{const p=P.find(x=>x.n==n);p.s-=q;return a+price(p)*q},0);
+ S.sales+=tot;S.cust++;const v=dr?S.drone:S.van;v.b='في الطريق';log((dr?'طائرة':'شحنة')+' خرجت بطلب عميل بقيمة '+tot.toFixed(1)+' ر.س');S.basket={};
+ const st=['جاري التجهيز في المتجر','خرج الطلب من المتجر','قريب منك','تم التسليم'];let i=0;$('#trk').textContent='الحالة: '+st[0];
+ const h=setInterval(()=>{i++;$('#trk').textContent='الحالة: '+st[i];if(i==3){clearInterval(h);v.b='متاح';render()}},2000);render()};
+// المساعد
+function say(t,u){const d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;$('#ch').append(d);$('#ch').scrollTop=1e5}
+function ask(q){say(q,1);const num=(q.match(/\d+/)||[])[0];let r;
+ if(/مبيع/.test(q))r=`مبيعات اليوم ${Math.round(S.sales)} ر.س من ${S.cust} زبون.`;
+ else if(/سقف/.test(q)&&num){$('#cap').value=num;r=`ضبطت سقف الشراء الآلي على ${num} ر.س.`;}
+ else if(/نظاف/.test(q)){Z.forEach(z=>{if(!z.cl)z.d=Math.max(z.d,70)});Z.forEach(clean);r='بدأت نظافة شاملة. القرارات المعلّقة ستظهر في لوحة المالك إن لزمت موافقتك.';}
+ else if(/صح/.test(q))r=`صحة المتجر ${health()}%. أصناف منخفضة: ${P.filter(p=>p.s<=p.min).length}، حرارة الثلاجة ${S.fr.toFixed(1)}°، طابور ${S.q}.`;
+ else if(/ناقص|نفد|مخزون|الأصناف/.test(q)){const l=P.filter(p=>p.s<=p.min+6);r=l.length?'قريبة من النفاد: '+l.map(p=>`${p.n} (${p.s})`).join('، '):'كل الأصناف في وضع جيد.';}
+ else if(/اطلب/.test(q)){const p=P.find(x=>q.includes(x.n));if(p){if(S.pend[p.n])r='يوجد طلب جاري لـ'+p.n+'.';else{if(p.s>=p.max)r=p.n+' ممتلئ.';else{reorder(p);r=`جهّزت طلب ${p.n}. ${lvl()==1?'ينتظر موافقتك في اللوحة.':'التنفيذ حسب سقفك.'}`}}}else r='أي صنف تقصد؟ مثال: اطلب حليب';}
+ else r='أفهم: المبيعات، الأصناف الناقصة، اطلب + اسم صنف، نظافة شاملة، صحة المتجر، سقف + رقم.';
+ setTimeout(()=>{say(r);render()},300)}
+$('#qs').onclick=()=>{const v=$('#qi').value.trim();if(v){ask(v);$('#qi').value=''}};
+$('#qi').onkeydown=e=>{if(e.key=='Enter')$('#qs').click()};
+$('#ast .chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)};
+say('أهلًا، أنا مساعد المتجر. جرّب الأزرار بالأسفل أو اكتب أمرك.');
+// ===== تيليجرام + الكاميرا =====
+const KM=[['gtok','tok'],['gcid','cid'],['gshelf','sh'],['gmiss','ms'],['gtarget','tg']];
+KM.forEach(([i,k])=>{try{const v=localStorage.getItem('sg_'+k);if(v)$('#'+i).value=v}catch(e){}});
+const saveSet=()=>KM.forEach(([i,k])=>{try{localStorage.setItem('sg_'+k,$('#'+i).value)}catch(e){}});
+function creds(){const raw=$('#gtok').value,m=raw.match(/\d{6,12}:[A-Za-z0-9_-]{30,}/);return{tok:m?m[0]:raw.replace(/\s+/g,''),cid:$('#gcid').value.replace(/\s+/g,'')}}
+function clog(t){const p=document.createElement('p');p.textContent=new Date().toLocaleTimeString('ar-SA')+' · '+t;$('#glog').prepend(p)}
+async function tgSend(text,blob){
+ const{tok,cid}=creds();if(!tok||!cid)return false;
+ const fd=new FormData();fd.append('chat_id',cid);let u=`https://api.telegram.org/bot${tok}/`;
+ if(blob){u+='sendPhoto';fd.append('caption',text);fd.append('photo',blob,'shelf.jpg')}else{u+='sendMessage';fd.append('text',text)}
+ try{const r=await fetch(u,{method:'POST',body:fd}),j=await r.json();
+  if(!j.ok){clog('خطأ تيليجرام: '+(j.description||r.status)+((r.status==404||r.status==401)?' (التوكن غير صحيح أو ملغى)':''));return false}return true}
+ catch(e){clog('تعذر الاتصال بتيليجرام');return false}}
+function tgNotify(t){if($('#gfw').checked)tgSend('🏪 '+t)}
+$('#gtest').onclick=async()=>{saveSet();const c=creds();if(!c.tok||!c.cid){clog('أدخل التوكن ورقم المحادثة أولًا');return}
+ clog('التوكن المقروء: '+c.tok.slice(0,10)+'…'+c.tok.slice(-4)+' (الطول '+c.tok.length+')');
+ const ok=await tgSend('✅ اختبار: لوحة البقالة الذكية متصلة بالبوت.');clog(ok?'وصلت رسالة الاختبار':'فشل الاختبار')};
+const NM={bottle:'قارورة ماء',apple:'تفاحة',cup:'كوب',banana:'موزة'},MAP={bottle:'ماء',apple:'تفاح'};
+let model=null,stream=null,running=false,seen=0,armed=false,lost=false,last=0,lock=null;
+const gv=$('#gv'),gcv=$('#gcv'),gx=gcv.getContext('2d');
+function gst(t,c){const s=$('#gst');s.textContent=t;s.className=c||'wait'}
+function gsh(){const p=P.find(x=>x.n==MAP[$('#gtarget').value]);$('#gstock').textContent=p?`مخزون ${p.n} في المحاكاة: ${p.s}`:'هذا المنتج غير مربوط بالمخزون، سيصل التنبيه فقط.'}
+function snap(){return new Promise(r=>{const c=document.createElement('canvas');c.width=gv.videoWidth;c.height=gv.videoHeight;c.getContext('2d').drawImage(gv,0,0);c.toBlob(r,'image/jpeg',.85)})}
+async function gstart(){
+ saveSet();
+ if(!window.isSecureContext){gst('الكاميرا تحتاج رابط https','alert');return}
+ try{
+  $('#ggo').disabled=true;gst('جاري تحميل نموذج الذكاء الاصطناعي…');
+  model=model||await cocoSsd.load();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  gv.srcObject=stream;await gv.play();gcv.width=gv.videoWidth;gcv.height=gv.videoHeight;$('#gvw').style.display='block';
+  try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+  running=true;seen=0;armed=false;lost=false;$('#ggo').textContent='إيقاف';$('#ggo').disabled=false;
+  gst('ضع المنتج أمام الكاميرا…');clog('بدأت المراقبة');gloop();
+ }catch(e){gst('تعذر تشغيل الكاميرا: اسمح للمتصفح باستخدامها','alert');$('#ggo').disabled=false}
+}
+function gstop(){running=false;armed=false;if(stream)stream.getTracks().forEach(t=>t.stop());try{lock&&lock.release()}catch(e){}
+ $('#gvw').style.display='none';$('#ggo').textContent='ابدأ المراقبة';gst('توقفت المراقبة.');clog('أُوقفت المراقبة')}
+$('#ggo').onclick=()=>running?gstop():gstart();
+async function gloop(){
+ if(!running)return;
+ const cls=$('#gtarget').value,name=NM[cls],shelf=$('#gshelf').value||'الرف',miss=(+$('#gmiss').value||2)*1000,p=P.find(x=>x.n==MAP[cls]);
+ const pr=(await model.detect(gv)).filter(x=>x.class===cls&&x.score>=.45);
+ gx.clearRect(0,0,gcv.width,gcv.height);gx.lineWidth=4;gx.strokeStyle='#2ecc71';pr.forEach(x=>gx.strokeRect(...x.bbox));
+ const now=Date.now();
+ if(pr.length){seen++;last=now;
+  if(!armed&&seen>=5){armed=true;gst('👁️ المراقبة شغالة على: '+name,'watch');
+   if(lost){lost=false;if(p){p.s++;render()}log('عاد '+name+' إلى '+shelf);clog('عاد المنتج إلى الرف');tgSend('✅ عاد '+name+' إلى '+shelf)}
+   else{clog('تم تثبيت '+name);tgSend('👁️ بدأت مراقبة: '+name+' على '+shelf)}}
+ }else{seen=0;
+  if(armed&&now-last>=miss){armed=false;lost=true;gst('⚠️ اختفى '+name+'!','alert');
+   if(p){p.s=Math.max(0,p.s-1);if(p.s<=p.min)reorder(p)}
+   log('الكاميرا رصدت اختفاء '+name+' من '+shelf+(p?' · المخزون '+p.s:''));render();
+   const t=new Date().toLocaleTimeString('ar-SA'),b=await snap();
+   const ok=await tgSend('⚠️ تنبيه رف فارغ\nاختفى المنتج: '+name+'\nالموقع: '+shelf+'\nالوقت: '+t+(p?'\nالمخزون المتبقي: '+p.s:''),b);
+   clog(ok?'أُرسل تنبيه الاختفاء':'فشل إرسال التنبيه');
+   setTimeout(()=>{if(running&&!armed)gst('ضع المنتج أمام الكاميرا لإعادة المراقبة…')},4000)}}
+ gsh();setTimeout(gloop,250);
+}
+$('#gtarget').onchange=gsh;gsh();
+log('بدأ النظام العمل');render();setInterval(tick,2500);
+</script>
+</body>
+</html>
