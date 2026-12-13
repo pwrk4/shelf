@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراقب الرف الذكي</title>
+<style>
+:root{--bg:#f3f1ec;--pn:#fff;--ink:#1d2b2a;--mut:#667573;--ln:#dcd8cf;--ac:#c26a00;--ok:#1d8a5f;--bad:#c9402f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1819;--pn:#162526;--ink:#e8efee;--mut:#8ea5a2;--ln:#26393a;--ac:#ffb347;--ok:#6fe0b0;--bad:#ff7d6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:560px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;margin:0 0 4px}.sub{color:var(--mut);font-size:.85rem}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:12px}
+label{display:block;font-size:.82rem;color:var(--mut);margin-top:8px}
+input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+.row{display:flex;gap:8px;margin-top:12px}.row .btn{flex:1}
+.vw{position:relative;border-radius:12px;overflow:hidden;background:#000;display:none}
+.vw video,.vw canvas{width:100%;display:block}.vw canvas{position:absolute;inset:0;height:100%}
+#st{margin-top:10px;font-weight:700}
+.watch{color:var(--ok)}.wait{color:var(--ac)}.alert{color:var(--bad)}
+#lg{font-size:.84rem;max-height:160px;overflow:auto;margin-top:6px}
+#lg p{margin:0;padding:3px 0;border-bottom:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>👁️ مراقب الرف الذكي</h1>
+<div class="sub">ثبّت الجوال أمام الرف، وإذا اختفى المنتج يصلك تنبيه على تيليجرام.</div>
+
+<div class="c">
+<label for="tok">توكن البوت (من BotFather)</label><input id="tok" type="password" autocomplete="off" dir="ltr">
+<label for="cid">رقم المحادثة (Chat ID)</label><input id="cid" inputmode="numeric" dir="ltr">
+<label for="tg">المنتج المراقَب</label>
+<select id="tg"><option value="bottle">قارورة / زجاجة</option><option value="cup">كوب</option><option value="apple">تفاحة</option><option value="banana">موزة</option><option value="orange">برتقالة</option><option value="cell phone">جوال</option><option value="book">كتاب</option><option value="bowl">صحن</option></select>
+<label for="sh">اسم الرف</label><input id="sh" value="الرف A1">
+<label for="ms">ثواني الغياب قبل التنبيه</label><input id="ms" type="number" value="2" min="1" max="30">
+<div class="row"><button class="btn" id="test">اختبر تيليجرام</button><button class="btn p" id="go">ابدأ المراقبة</button></div>
+</div>
+
+<div class="c">
+<div class="vw" id="vw"><video id="v" playsinline muted></video><canvas id="cv"></canvas></div>
+<div id="st" class="wait">لم تبدأ المراقبة بعد.</div>
+<div id="lg"></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const v=$('#v'),cv=$('#cv'),ctx=cv.getContext('2d');
+let model=null,stream=null,run=false,seen=0,armed=false,lastSeen=0,lock=null;
+const NAMES={bottle:'قارورة',cup:'كوب',apple:'تفاحة',banana:'موزة',orange:'برتقالة','cell phone':'جوال',book:'كتاب',bowl:'صحن'};
+// حفظ الإعدادات على الجوال نفسه
+['tok','cid','sh','ms','tg'].forEach(i=>{try{const s=localStorage.getItem('sg_'+i);if(s)$('#'+i).value=s}catch(e){}});
+function saveSet(){['tok','cid','sh','ms','tg'].forEach(i=>{try{localStorage.setItem('sg_'+i,$('#'+i).value)}catch(e){}})}
+function log(t){const p=document.createElement('p');p.textContent=new Date().toLocaleTimeString('ar-SA')+' · '+t;$('#lg').prepend(p)}
+function status(t,c){const s=$('#st');s.textContent=t;s.className=c||'wait'}
+async function tgSend(text,blob){
+ const raw=$('#tok').value,m=raw.match(/\d{6,12}:[A-Za-z0-9_-]{30,}/);
+ const tok=m?m[0]:raw.replace(/\s+/g,''),cid=$('#cid').value.replace(/\s+/g,'');
+ if(!tok||!cid){log('أدخل التوكن ورقم المحادثة أولًا');return false}
+ log('التوكن المقروء: '+tok.slice(0,10)+'…'+tok.slice(-4)+' (الطول '+tok.length+')');
+ const fd=new FormData();fd.append('chat_id',cid);
+ let url=`https://api.telegram.org/bot${tok}/`;
+ if(blob){url+='sendPhoto';fd.append('caption',text);fd.append('photo',blob,'shelf.jpg')}else{url+='sendMessage';fd.append('text',text)}
+ try{const r=await fetch(url,{method:'POST',body:fd});const j=await r.json();
+  if(!j.ok){log('خطأ تيليجرام: '+(j.description||r.status)+((r.status==404||r.status==401)?' (التوكن غير صحيح أو ملغى)':''));return false}return true}
+ catch(e){log('تعذر الاتصال بتيليجرام. تحقق من الإنترنت.');return false}
+}
+$('#test').onclick=async()=>{saveSet();const ok=await tgSend('✅ اختبار: البوت متصل بنظام الرف الذكي.');log(ok?'وصلت رسالة الاختبار':'فشل الاختبار')};
+function snap(){return new Promise(r=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(r,'image/jpeg',.85)})}
+async function start(){
+ saveSet();
+ if(!window.isSecureContext){status('الكاميرا تحتاج رابط https. ارفع الصفحة على استضافة.','alert');return}
+ try{
+  $('#go').disabled=true;status('جاري تحميل نموذج الذكاء الاصطناعي…');
+  model=model||await cocoSsd.load();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  v.srcObject=stream;await v.play();
+  cv.width=v.videoWidth;cv.height=v.videoHeight;$('#vw').style.display='block';
+  try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+  run=true;seen=0;armed=false;$('#go').textContent='إيقاف';$('#go').disabled=false;
+  status('ضع المنتج أمام الكاميرا…');log('بدأت المراقبة');loop();
+ }catch(e){status('تعذر تشغيل الكاميرا: اسمح للمتصفح باستخدامها.','alert');$('#go').disabled=false}
+}
+function stop(){run=false;armed=false;if(stream)stream.getTracks().forEach(t=>t.stop());try{lock&&lock.release()}catch(e){}
+ $('#vw').style.display='none';$('#go').textContent='ابدأ المراقبة';status('توقفت المراقبة.');log('أُوقفت المراقبة')}
+$('#go').onclick=()=>run?stop():start();
+async function loop(){
+ if(!run)return;
+ const target=$('#tg').value,name=NAMES[target],shelf=$('#sh').value||'الرف',miss=(+$('#ms').value||2)*1000;
+ const preds=(await model.detect(v)).filter(p=>p.class===target&&p.score>=.45);
+ ctx.clearRect(0,0,cv.width,cv.height);ctx.lineWidth=4;ctx.strokeStyle='#2ecc71';
+ preds.forEach(p=>ctx.strokeRect(...p.bbox));
+ const now=Date.now();
+ if(preds.length){seen++;lastSeen=now;
+  if(!armed&&seen>=5){armed=true;status('👁️ المراقبة شغالة على: '+name,'watch');log('تم تثبيت '+name);tgSend(`👁️ بدأت مراقبة: ${name} على ${shelf}`)}
+ }else{seen=0;
+  if(armed&&now-lastSeen>=miss){armed=false;status('⚠️ اختفى '+name+'!','alert');
+   const b=await snap();const t=new Date().toLocaleTimeString('ar-SA');
+   const ok=await tgSend(`⚠️ تنبيه رف فارغ\nاختفى المنتج: ${name}\nالموقع: ${shelf}\nالوقت: ${t}`,b);
+   log(ok?'أُرسل تنبيه الاختفاء':'فشل إرسال التنبيه');
+   setTimeout(()=>{if(run&&!armed)status('ضع المنتج أمام الكاميرا لإعادة المراقبة…')},4000)}}
+ setTimeout(loop,250);
+}
+</script>
+</body>
+</html>
